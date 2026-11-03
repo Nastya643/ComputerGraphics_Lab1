@@ -1,0 +1,315 @@
+﻿<Window x:Class="Lab1.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Lab1"
+        xmlns:integrat="clr-namespace:System.Windows.Forms.Integration;assembly=WindowsFormsIntegration"
+        xmlns:charting="clr-namespace:System.Windows.Forms.DataVisualization.Charting;assembly=System.Windows.Forms.DataVisualization"
+        Title="Computer graphics" Height="900" Width="900"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="150"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Ліва панель з ListBox -->
+        <StackPanel Grid.Column="0" Margin="10" Width="180">
+            <Label Content="Виберіть тип перетворення:" VerticalAlignment="Center" />
+            <ListBox x:Name="TransformationTypeListBox" SelectionChanged="OnTransformationTypeChanged">
+                <ListBoxItem Content="Зміна розміру і масштабу" />
+                <ListBoxItem Content="Евклідові" />
+                <ListBoxItem Content="Окремі афінні" />
+                <ListBoxItem Content="Афінні" />
+                <ListBoxItem Content="Проективні" />
+            </ListBox>
+        </StackPanel>
+
+        <StackPanel x:Name="ParametersPanel" Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Margin="10,0,0,0">
+            
+            <!-- Зміна розміру -->
+            <StackPanel x:Name="ChangeSizePanel" Visibility="Collapsed" Orientation="Horizontal" Margin="10">
+                <StackPanel Orientation="Vertical" Margin="10 0 ">
+                    <Label HorizontalAlignment="Center" />
+                    <StackPanel Orientation="Horizontal">
+                        <Label Content="1:" Width="30" />
+                        <TextBox x:Name="PartModel1TextBox" Width="50" TextChanged="PartModelTextBox_TextChanged" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0 5 0 0">
+                        <Label Content="2:" Width="30" />
+                        <TextBox x:Name="PartModel2TextBox" Width="50" TextChanged="PartModelTextBox_TextChanged" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0 5 0 0">
+                        <Label Content="3:" Width="30" />
+                        <TextBox x:Name="PartModel3TextBox" Width="50" TextChanged="PartModelTextBox_TextChanged" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0 5 0 0">
+                        <Label Content="4:" Width="30" />
+                        <TextBox x:Name="PartModel4TextBox" Width="50" TextChanged="PartModelTextBox_TextChanged" />
+                    </StackPanel>
+
+                </StackPanel>
+                
+                <StackPanel Orientation="Vertical" Margin="10 0 ">
+                    <Label HorizontalAlignment="Center" />
+                    <StackPanel Orientation="Horizontal">
+                        <Label Content="5:" Width="30" />
+                        <TextBox x:Name="PartModel5TextBox" Width="50" TextChanged="PartModelTextBox_TextChanged" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0 5 0 0">
+                        <Label Content="6:" Width="30" />
+                        <TextBox x:Name="PartModel6TextBox" Width="50" TextChanged="PartModelTextBox_TextChanged" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0 5 0 0">
+                        <Label Content="7:" Width="30" />
+                        <TextBox x:Name="PartModel7TextBox" Width="50" TextChanged="PartModelTextBox_TextChanged" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0 5 0 0">
+                        <Label Content="8:" Width="30" />
+                        <TextBox x:Name="PartModel8TextBox" Width="50" TextChanged="PartModelTextBox_TextChanged" />
+                    </StackPanel>
+
+                </StackPanel>
+                
+                <StackPanel Orientation="Vertical" Margin="10 0 ">
+                    <Label HorizontalAlignment="Center" />
+                    <StackPanel Orientation="Horizontal">
+                        <Label Content="9:" Width="30" />
+                        <TextBox x:Name="PartModel9TextBox" Width="50" TextChanged="PartModelTextBox_TextChanged"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0 5 0 0">
+                        <Label Content="10:" Width="30" />
+                        <TextBox x:Name="PartModel10TextBox" Width="50" TextChanged="PartModelTextBox_TextChanged" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0 5 0 0">
+                        <Label Content="11:" Width="30" />
+                        <TextBox x:Name="PartModel11TextBox" Width="50" TextChanged="PartModelTextBox_TextChanged" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0 5 0 0">
+                        <Label Content="12:" Width="30" />
+                        <TextBox x:Name="PartModel12TextBox" Width="50" TextChanged="PartModelTextBox_TextChanged" />
+                    </StackPanel>
+
+                </StackPanel>
+                
+                <StackPanel Orientation="Vertical" Margin="10 0 ">
+                    <Label Content="Значення осі :" HorizontalAlignment="Center" />
+                    <StackPanel Orientation="Horizontal">
+                        <Label Content="Мінімум:" Width="80" />
+                        <TextBox x:Name="MinimumTextBox" Width="50" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0 5 0 0">
+                        <Label Content="Максимум:" Width="80" />
+                        <TextBox x:Name="MaximumTextBox" Width="50" />
+                    </StackPanel>
+
+                </StackPanel>
+                
+                
+                <StackPanel Orientation="Vertical" Margin="10  10 0 0 ">
+                    <Button x:Name="ModifyingButton" Height="30" Width="90" Margin="5" Content="Зміна розміру" Click="ModifyingButton_OnClick"></Button>
+                    <Button x:Name="ChangeDisplayButton" Height="30" Width="90" Margin="5" Content="Зміна екрану" Click="ChangeDisplayButton_OnClick"></Button>
+                    <Button  Height="30" Width="90" Margin="5" Content="Очистити" Click="ClearButton_OnClick"></Button>
+
+
+                </StackPanel>
+                
+
+            </StackPanel>
+            
+            <!-- Евклідові перетворення -->
+            <StackPanel x:Name="EuclideanPanel" Visibility="Collapsed" Orientation="Horizontal" Margin="10">
+                <StackPanel Orientation="Vertical" Margin="10 0 ">
+                    <Label Content="Параметри зсуву:" HorizontalAlignment="Center" />
+                    <StackPanel Orientation="Horizontal">
+                        <Label Content="Зсув X:" Width="80" />
+                        <TextBox x:Name="TranslationXTextBox" Width="100" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0 5 0 0">
+                        <Label Content="Зсув Y:" Width="80" />
+                        <TextBox x:Name="TranslationYTextBox" Width="100" />
+                    </StackPanel>
+
+                </StackPanel>
+
+                <StackPanel Orientation="Vertical" Margin="10 0 ">
+                    <Label Content="Параметри обертання:" HorizontalAlignment="Center" />
+                    <StackPanel Orientation="Horizontal">
+                        <Label Content="Навколо X:" Width="80" />
+                        <TextBox x:Name="RotationXTextBox" Width="100" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0 5 0 0">
+                        <Label Content="Навколо Y:" Width="80" />
+                        <TextBox x:Name="RotationYTextBox" Width="100" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0 5 0 0">
+                        <Label Content="Кут (°):" Width="80" />
+                        <TextBox x:Name="RotationAngleTextBox" Width="100" />
+                    </StackPanel>
+
+                </StackPanel>
+
+                <StackPanel Orientation="Vertical" Margin="10  10 0 0 ">
+                    <Button x:Name="TranslationButton" Height="30" Width="90" Margin="5" Content="Зсув" Click="TranslationButton_OnClick"></Button>
+                    <Button x:Name="RotationButton" Height="30" Width="90" Margin="5" Content="Оберт" Click="RotationButton_OnClick"></Button>
+                    <Button  Height="30" Width="90" Margin="5" Content="Очистити" Click="ClearButton_OnClick"></Button>
+
+
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Окремі афінні перетворення -->
+            <StackPanel x:Name="IndividualAffinePanel" Visibility="Collapsed" Orientation="Horizontal" Margin="10">
+                <StackPanel Orientation="Vertical" Margin="10 0 ">
+                    <Label Content="Параметри симетрії:" HorizontalAlignment="Center" />
+                    <StackPanel Orientation="Horizontal">
+                        <Label Content="X центру:" Width="80" />
+                        <TextBox x:Name="SymmetryXTextBox" Width="100" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0 5 0 0">
+                        <Label Content="Y центру:" Width="80" />
+                        <TextBox x:Name="SymmetryYTextBox" Width="100" />
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Orientation="Vertical" Margin="10 0 ">
+                    <Label Content="Параметри масштабування:" HorizontalAlignment="Center" />
+                    <StackPanel Orientation="Horizontal">
+                        <Label Content="Масштаб X:" Width="80" />
+                        <TextBox x:Name="ScaleXTextBox" Width="100" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0 5 0 0">
+                        <Label Content="Масштаб Y:" Width="80" />
+                        <TextBox x:Name="ScaleYTextBox" Width="100" />
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Orientation="Vertical" Margin="10  10 0 0 ">
+                    <Button x:Name="SymmetryButton" Height="30" Width="90" Margin="5" Content="Симетрія" Click="SymmetryButton_OnClick"></Button>
+                    <Button x:Name="ScalingButton" Height="30" Width="90" Margin="5" Content="Масштаб" Click="ScalingButton_OnClick"></Button>
+                    <Button  Height="30" Width="90" Margin="5" Content="Очистити" Click="ClearButton_OnClick"></Button>
+                </StackPanel>
+                
+                </StackPanel>
+
+            <!-- Афінні перетворення -->
+            <StackPanel x:Name="AffinePanel" Visibility="Collapsed" Orientation="Horizontal" Margin="10">
+                <StackPanel Orientation="Vertical" Margin="10 0 ">
+                    <Label HorizontalAlignment="Center" />
+
+                    <StackPanel Orientation="Horizontal">
+                        <Label Content="Xx:" Width="50" />
+                        <TextBox x:Name="AffineXxTextBox" Width="50" Text="1" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0 5 0 0">
+                        <Label Content="Yx:" Width="50" />
+                        <TextBox x:Name="AffineYxTextBox" Width="50" Text="0"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0 5 0 0">
+                        <Label Content="Ox:" Width="50" />
+                        <TextBox x:Name="AffineOxTextBox" Width="50" Text="0"/>
+                    </StackPanel>
+
+                </StackPanel>
+                
+                <StackPanel Orientation="Vertical" Margin="10 0 ">
+                    <Label HorizontalAlignment="Center" />
+                    <StackPanel Orientation="Horizontal">
+                        <Label Content="Xy:" Width="50" />
+                        <TextBox x:Name="AffineXyTextBox" Width="50" Text="0"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0 5 0 0">
+                        <Label Content="Yy:" Width="50" />
+                        <TextBox x:Name="AffineYyTextBox" Width="50" Text="1"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0 5 0 0">
+                        <Label Content="Oy:" Width="50" />
+                        <TextBox x:Name="AffineOyTextBox" Width="50" Text="0"/>
+                    </StackPanel>
+
+                </StackPanel>
+                
+                <StackPanel Orientation="Vertical" Margin="10  10 0 0 ">
+                    <Button x:Name="AffineButton" Height="30" Width="90" Margin="5" Content="Афінні" Click="AffineButton_OnClick"></Button>
+                    <Button  Height="30" Width="90" Margin="5" Content="Очистити" Click="ClearButton_OnClick"></Button>
+                </StackPanel>
+                
+            </StackPanel>
+
+            <!-- Проективні перетворення -->
+            <StackPanel x:Name="ProjectivePanel" Visibility="Collapsed" Orientation="Horizontal" Margin="10">
+               <StackPanel Orientation="Vertical" Margin="10 0 ">
+                    <Label HorizontalAlignment="Center" />
+
+                    <StackPanel Orientation="Horizontal">
+                        <Label Content="Xx:" Width="30" />
+                        <TextBox x:Name="ProjectiveXxTextBox" Width="50" Text="250"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0 5 0 0">
+                        <Label Content="Yx:" Width="30" />
+                        <TextBox x:Name="ProjectiveYxTextBox" Width="50" Text="0" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0 5 0 0">
+                        <Label Content="Ox:" Width="30" />
+                        <TextBox x:Name="ProjectiveOxTextBox" Width="50" Text="0"/>
+                    </StackPanel>
+
+                </StackPanel>
+                
+                <StackPanel Orientation="Vertical" Margin="10 0 ">
+                    <Label HorizontalAlignment="Center" />
+                    <StackPanel Orientation="Horizontal">
+                        <Label Content="Xy:" Width="30" />
+                        <TextBox x:Name="ProjectiveXyTextBox" Width="50" Text="0"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0 5 0 0">
+                        <Label Content="Yy:" Width="30" />
+                        <TextBox x:Name="ProjectiveYyTextBox" Width="50" Text="250"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0 5 0 0">
+                        <Label Content="Oy:" Width="30" />
+                        <TextBox x:Name="ProjectiveOyTextBox" Width="50" Text="0" />
+                    </StackPanel>
+
+                </StackPanel>
+                
+                <StackPanel Orientation="Vertical" Margin="10 0 ">
+                    <Label HorizontalAlignment="Center" />
+                    <StackPanel Orientation="Horizontal">
+                        <Label Content="wX:" Width="30" />
+                        <TextBox x:Name="ProjectivewXTextBox" Width="50" Text="4"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0 5 0 0">
+                        <Label Content="wY:" Width="30" />
+                        <TextBox x:Name="ProjectivewYTextBox" Width="50" Text="1"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0 5 0 0">
+                        <Label Content="wO:" Width="30" />
+                        <TextBox x:Name="ProjectivewOTextBox" Width="50" Text="500"/>
+                    </StackPanel>
+
+                </StackPanel>
+                
+                <StackPanel Orientation="Vertical" Margin="10  10 0 0 ">
+                    <Button x:Name="ProjectiveButton" Height="30" Width="90" Margin="5" Content="Проективні" Click="ProjectiveButton_OnClick"></Button>
+                    <Button  Height="30" Width="90" Margin="5" Content="Очистити" Click="ClearButton_OnClick"></Button>
+                </StackPanel> 
+            </StackPanel>
+            
+        </StackPanel>
+
+
+        <integrat:WindowsFormsHost Grid.ColumnSpan="2" Grid.Column="0" Grid.Row="1" Height="645" Width="645">
+            <charting:Chart x:Name="ProjectChart">
+                <charting:Chart.ChartAreas>
+                    <charting:ChartArea x:Name="ProjectChartArea" />
+                </charting:Chart.ChartAreas>
+            </charting:Chart>
+        </integrat:WindowsFormsHost>
+
+
+    </Grid>
+</Window>
